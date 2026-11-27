@@ -1,0 +1,9 @@
+.git
+.github
+.gitignore
+.gitattributes
+images
+README.md
+LICENSE
+docker-compose.yml
+clear-actions-run-history.sh

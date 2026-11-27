@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run ShellCheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: '.'
+
+      - name: Run Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+          ignore: DL3007,DL3018
+
+  build:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build --tag rotating-tor-http-proxy:ci .
+
+      - name: Verify BoM script
+        run: |
+          BOM="$(docker run --rm rotating-tor-http-proxy:ci /bom.sh)"
+          echo "Detected BOM: ${BOM}"
+          test -n "${BOM}"
+
+      - name: Verify HAProxy config syntax
+        run: |
+          docker run --rm --entrypoint sh rotating-tor-http-proxy:ci -c \
+            'cp /etc/haproxy/haproxy.cfg.default /tmp/haproxy.cfg && echo "  server privoxy0 127.0.0.1:30000 check" >> /tmp/haproxy.cfg && haproxy -c -f /tmp/haproxy.cfg'

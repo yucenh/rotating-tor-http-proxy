@@ -1,0 +1,17 @@
+services:
+  rotating-tor-http-proxy:
+    build: .
+    image: yucenh/rotating-tor-http-proxy:latest
+    container_name: rotating-tor-http-proxy
+    ports:
+      - "3128:3128"
+      - "4444:4444"
+    environment:
+      TOR_INSTANCES: ${TOR_INSTANCES:-5}
+      TOR_REBUILD_INTERVAL: ${TOR_REBUILD_INTERVAL:-1800}
+      TOR_START_STAGGER: ${TOR_START_STAGGER:-1}
+    # Keep Tor/Privoxy runtime state in RAM to avoid SD card wear on Raspberry Pi
+    tmpfs:
+      - /var/local/tor:size=128m
+      - /var/local/privoxy:size=16m
+    restart: unless-stopped
