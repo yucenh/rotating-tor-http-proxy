@@ -119,11 +119,11 @@ This project is built upon and inspired by:
 
 <!--- Do not manually modify anything below this line! --->
 <!--- BOM-starts --->
-- alpine-3.20.3
-- bash-5.2.26
-- curl-8.11.0
-- haproxy-2.8.11
-- privoxy-3.0.34
+- alpine-3.24.4
+- bash-5.3.9
+- curl-8.23.0
+- haproxy-3.4.9
+- privoxy-4.0.0
 - sed-4.9
-- tor-0.4.8.13
+- tor-0.4.9.17
 <!--- BOM-ends. Document ends here too --->
