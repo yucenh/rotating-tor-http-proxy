@@ -125,5 +125,5 @@ This project is built upon and inspired by:
 - haproxy-3.4.9
 - privoxy-4.0.0
 - sed-4.9
-- tor-0.4.9.17
+- tor-0.4.9.18
 <!--- BOM-ends. Document ends here too --->
